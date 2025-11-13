@@ -1,0 +1,11 @@
+<% if current_user %>
+  <h3>Welcome: <%= current_user.email %></h3>
+
+<% else %>
+  <div class="jumbotron text-center">
+    <h2>Welcome to the Photo Management App!</h2>
+    <p class="lead">
+      You'll love managing your Photos with our application. Sign up!
+    </p>
+  </div>
+<% end %>

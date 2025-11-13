@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= content_for?(:title) ? yield(:title) : "PhotoApp" %></title>
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "custom", media: "all", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+    <%= favicon_link_tag 'favicon.ico' %>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="#">PhotoApp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><%= link_to "Link1", "/path1", class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Link2", "/path2", class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Link3", "/path3", class: "nav-link" %></li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto">
+            <% if current_user %>
+              <li class="nav-item">
+                <%= link_to ('<i class="fa fa-user"></i> ' + truncate(current_user.email, length: 25)).html_safe,
+                            edit_user_registration_path, class: "nav-link", title: 'Edit Profile' %>
+              </li>
+              <li class="nav-item">
+                <%= link_to 'Logout', destroy_user_session_path, method: :delete, class: 'nav-link btn btn-danger ms-2', title: 'Logout' %>
+              </li>
+            <% else %>
+              <li class="nav-item">
+                <%= link_to 'Sign In', new_user_session_path, class: 'nav-link btn btn-primary', title: 'Sign In' %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <!-- Flash Messages -->
+      <% flash.each do |key, message| %>
+        <div class="alert alert-<%= key == "notice" ? "success" : "danger" %> alert-dismissible fade show" role="alert">
+          <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+      <!-- Main Content -->
+      <div class="row">
+        <div class="col-lg-12">
+          <%= yield %>
+        </div>
+      </div>
+
+
+    <% if current_page?(root_path) %> 
+      <!-- Plan Cards -->
+        <div class="row plans-row">
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="plan card p-4 shadow-sm">
+      <h2>Premium Plan</h2>
+      <div class="price mb-3">Price: $10</div>
+      <ul class="list-unstyled mb-4">
+        <li>Unlimited Image Uploads</li>
+        <li>Responsive design</li>
+        <li>Access anywhere</li>
+      </ul>
+      <%= link_to 'Sign Up', new_user_registration_path, class: 'btn btn-primary w-100' %>
+    </div>
+  </div>
+
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="plan card p-4 shadow-sm">
+      <h2>Amaze Plan</h2>
+      <div class="price mb-3">Price: $20</div>
+      <ul class="list-unstyled mb-4">
+        <li>Unlimited Image Uploads</li>
+        <li>Responsive design</li>
+        <li>Access anywhere</li>
+        <li class='extra'>Unlimited projects</li>
+      </ul>
+      <%= link_to 'Sign Up', new_user_registration_path, class: 'btn btn-primary w-100' %>
+    </div>
+  </div>
+</div>
+    <% end %>
+
+      <!-- Jumbotron for guests -->
+      <% unless current_user %>
+        <div class="p-5 mb-4 bg-light rounded-3 text-center">
+          <h2>Welcome to the Photo Management App!</h2>
+          <p class="lead">You'll love managing your photos with our application. Sign up!</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-4 text-center bg-light p-3">
+      &copy; Company 2025
+    </footer>
+  </body>
+</html>
