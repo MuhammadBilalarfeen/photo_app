@@ -1,3 +1,7 @@
+group :development do
+  gem 'bootstrap-generators'
+end
+
 # frozen_string_literal: true
 source "https://rubygems.org"
 
@@ -15,6 +19,9 @@ gem 'stripe'
 
 # Web server
 gem "puma", ">= 5.0"
+
+gem 'carrierwave'
+gem 'mini_magick'
 
 # JavaScript & Hotwire
 gem "importmap-rails"
@@ -53,8 +60,8 @@ end
 group :test do
   gem "capybara"
   gem "selenium-webdriver"
-  gem "sqlite3", ">= 2.1"
 end
 
 # Use SQLite in all environments
 gem "sqlite3", ">= 2.1"
+

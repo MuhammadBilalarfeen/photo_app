@@ -1,0 +1,54 @@
+<div class="card shadow-sm p-4 mt-4">
+  <h2 class="mb-4 fw-bold text-center">Upload New Image</h2>
+
+  <%= form_with(model: image, html: { multipart: true, class: "form-horizontal" }) do |form| %>
+
+    <% if image.errors.any? %>
+      <div class="alert alert-danger">
+        <h5 class="fw-bold"><%= pluralize(image.errors.count, "error") %> prevented this image from being saved:</h5>
+        <ul class="mb-0">
+          <% image.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Image Name -->
+    <div class="mb-3">
+      <%= form.label :name, class: "form-label fw-semibold" %>
+      <%= form.text_field :name, class: "form-control form-control-lg", placeholder: "Enter image name" %>
+    </div>
+
+    <!-- File Upload -->
+    <div class="mb-3">
+      <%= form.label :picture, class: "form-label fw-semibold" %>
+      <%= form.file_field :picture,
+            accept: 'image/jpeg,image/gif,image/png',
+            class: "form-control form-control-lg" %>
+      <small class="text-muted">Accepted formats: JPG, PNG, GIF (Max: 5MB)</small>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="d-grid mt-4">
+      <%= form.submit "Upload Image", class: "btn btn-primary btn-lg py-2 fw-bold" %>
+    </div>
+
+  <% end %>
+</div>
+
+<!-- File Size Warning -->
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function() {
+    const input = document.getElementById("image_picture");
+    if (!input) return;
+
+    input.addEventListener("change", function() {
+      var size_in_megabytes = this.files[0].size / 1024 / 1024;
+      if (size_in_megabytes > 5) {
+        alert("⚠ Maximum file size is 5MB.");
+        this.value = "";
+      }
+    });
+  });
+</script>

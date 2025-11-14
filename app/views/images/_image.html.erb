@@ -1,0 +1,17 @@
+<div id="<%= dom_id image %>" class="card mb-4 shadow-sm" style="max-width: 400px;">
+  <% if image.picture? %>
+    <%= image_tag image.picture.url, class: "card-img-top", alt: image.name %>
+  <% end %>
+
+  <div class="card-body">
+    <h5 class="card-title"><%= image.name %></h5>
+
+    <p class="card-text">
+      <strong>User:</strong> <%= image.user.email if image.user %>
+    </p>
+
+    <p class="card-text">
+      <small class="text-muted">Uploaded at: <%= image.created_at.strftime("%b %d, %Y %H:%M") %></small>
+    </p>
+  </div>
+</div>
