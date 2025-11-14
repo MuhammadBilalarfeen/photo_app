@@ -6,7 +6,7 @@ end
 source "https://rubygems.org"
 
 # Rails
-gem "rails", "~> 8.0.4"
+gem "rails", "~> 8.1.1"
 
 # Modern asset pipeline
 gem "propshaft"
